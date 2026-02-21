@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modal Window</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel = 'stylesheet' href = 'style.css'>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+
+    <h1>Get in Touch</h1>
+    <p>Experience smooth animated modals with overlay, form validation, and elegant transitions.</p>
+    <button class="btn-open" onclick="openModal()">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Send a Message
+    </button>
+  </div>
+
+  <!-- Overlay + Modal -->
+  <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <div class="modal-bar"></div>
+
+      <!-- Close button -->
+      <button class="btn-close" onclick="closeModal()" aria-label="Close">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="modal-inner">
+
+        <!-- Form view -->
+        <div id="form-view">
+          <p class="modal-tag">✦ Contact</p>
+          <h2>Drop us a note</h2>
+          <p class="modal-subtitle">We'll get back to you within 24 hours. No spam, ever.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Alex" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Morgan" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="alex@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Topic</label>
+            <select id="topic">
+              <option value="" disabled selected>Choose a topic…</option>
+              <option>General Inquiry</option>
+              <option>Project Collaboration</option>
+              <option>Support Request</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us what's on your mind…"></textarea>
+          </div>
+
+          <button class="btn-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+
+        <!-- Success view -->
+        <div class="success-screen" id="success-view">
+          <div class="success-icon">✓</div>
+          <h3>Message Sent!</h3>
+          <p>Thanks for reaching out. We've received your message and will reply shortly.</p>
+          <button class="btn-done" onclick="closeModal()">Close Window</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+    <script src = 'script.js'></script>
+</body>
+</html>
